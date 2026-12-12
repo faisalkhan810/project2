@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type Master FP — Typing Practice</title>
+<meta name="description" content="Type Master FP: free English typing practice. Correct letters turn green, mistakes turn red, and you see your total time, words per minute and accuracy.">
+<meta name="claude:search" content="Type Master FP is a typing practice website. A random set of English words is shown, correct letters turn green and mistakes turn red, and when you finish it shows your total time, words per minute and accuracy. Similar to typing speed test sites.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--surface:#fff;--ink:#141A26;--muted:#66708A;--line:#D5DBE8;--brand:#2347D8;--brand-ink:#fff;--ok:#12803C;--bad:#C81E1E;--badbg:#FDD9D9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E131D;--surface:#171E2C;--ink:#EAEFFA;--muted:#93A0BD;--line:#2A3550;--brand:#6C8CFF;--brand-ink:#0B1020;--ok:#4ADE80;--bad:#FF6B6B;--badbg:#5A1D1D}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E131D;--surface:#171E2C;--ink:#EAEFFA;--muted:#93A0BD;--line:#2A3550;--brand:#6C8CFF;--brand-ink:#0B1020;--ok:#4ADE80;--bad:#FF6B6B;--badbg:#5A1D1D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Space Grotesk",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header{padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;letter-spacing:-.01em}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:34px 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:54ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.timer{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer small{font-size:14px;color:var(--muted);font-weight:500;margin-right:6px}
+label{font-size:14px;color:var(--muted);margin-right:6px}
+select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.box{position:relative;border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg);min-height:150px;cursor:text}
+.box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.txt{font:400 clamp(20px,3.2vw,26px)/1.9 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);user-select:none}
+.w{display:inline-block;white-space:pre}
+.txt span span{border-radius:3px}
+.ok{color:var(--ok)}
+.bad{color:var(--bad);background:var(--badbg)}
+.cur{box-shadow:inset 0 -3px var(--brand);color:var(--ink)}
+#inp{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:text;font-size:16px}
+.hint{color:var(--muted);font-size:15px;margin:14px 0 0}
+.res{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+.res h2{margin:0 0 14px;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--bg);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.big{background:var(--brand);color:var(--brand-ink)}
+.stat.big span{color:inherit;opacity:.85}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:700 16px "Space Grotesk",sans-serif;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:hover{filter:brightness(1.08)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="40" rx="10" fill="var(--brand)"/><rect x="6" y="6" width="36" height="30" rx="7" fill="none" stroke="var(--brand-ink)" stroke-opacity=".35" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="19" fill="var(--brand-ink)">FP</text><rect x="12" y="44" width="24" height="3" rx="1.5" fill="var(--brand)"/></svg>
+Type Master FP</div></div></header>
+
+<main class="wrap">
+<h1>Practice typing. Get faster.</h1>
+<p class="sub">Type the words below. Correct letters turn green, mistakes turn red. The timer starts when you press your first key.</p>
+
+<div class="card">
+<div class="bar">
+<div class="timer"><small>Time</small><span id="tm">0.0 s</span></div>
+<div><label for="n">Words</label><select id="n"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="50">50</option></select></div>
+</div>
+<div class="box" id="box"><div class="txt" id="txt" aria-live="off"></div>
+<input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the words shown here"></div>
+<p class="hint" id="hint">Click the box and start typing.</p>
+
+<div class="res" id="res" hidden>
+<h2>Finished!</h2>
+<div class="stats">
+<div class="stat big"><b id="rt">0</b><span>Total time</span></div>
+<div class="stat"><b id="rw">0</b><span>Words per minute</span></div>
+<div class="stat"><b id="ra">0%</b><span>Accuracy</span></div>
+<div class="stat"><b id="rm">0</b><span>Mistakes</span></div>
+</div>
+<div class="acts"><button id="again">Try same words again</button><button class="alt" id="fresh">New words</button></div>
+</div>
+</div>
+</main>
+<footer><div class="wrap">Type Master FP</div></footer>
+
+<script>
+(function(){
+var WORDS="time year people way day man thing woman life child world school state family student group country problem hand part place case week company system program question work government number night point home water room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city community name team minute idea body information back parent face level office door health person art war history party result change morning reason research girl guy moment air teacher force education foot boy age policy music market sense nation plan college interest death course someone experience behind reach local kill six remain effect yeah suggest class control raise care perhaps little late hard field else pass former sell major sometimes require along development themselves report role better economic effort decide rate strong possible heart drug show leader light voice wife whole police mind finally pull return free military price report less according decision explain son hope develop view relationship carry town road drive arm true federal break better difference thank receive value international building action model season society tax director position player agree especially record pick wear paper special space ground form support event official whose matter everything frontend simple quick bright garden window river market yellow silver travel basket planet".split(" ");
+var $=function(i){return document.getElementById(i)};
+var txt=$('txt'),inp=$('inp'),tm=$('tm'),res=$('res'),hint=$('hint');
+var T='',start=0,timer=null,prev=0,mistakes=0,typed=0,done=false;
+function pick(){var n=+$('n').value,a=WORDS.slice(),o=[];for(var i=0;i<n;i++){var j=Math.floor(Math.random()*a.length);o.push(a.splice(j,1)[0])}T=o.join(' ')}
+function fmt(s){return s<60?s.toFixed(1)+' s':Math.floor(s/60)+' min '+(s%60).toFixed(1)+' s'}
+function esc(c){return c==='&'?'&amp;':c==='<'?'&lt;':c}
+function render(){
+ var v=inp.value,h='<span class="w">',i,c,cl;
+ for(i=0;i<T.length;i++){
+  c=T[i];cl=i<v.length?(v[i]===c?'ok':'bad'):(i===v.length&&!done?'cur':'');
+  h+='<span class="'+cl+'">'+esc(c)+'</span>';
+  if(c===' '&&i<T.length-1)h+='</span><span class="w">';
+ }
+ txt.innerHTML=h+'</span>';
+}
+function reset(newWords){
+ clearInterval(timer);timer=null;start=0;prev=0;mistakes=0;typed=0;done=false;
+ if(newWords)pick();
+ inp.value='';inp.disabled=false;inp.maxLength=T.length;
+ tm.textContent='0.0 s';res.hidden=true;hint.textContent='Click the box and start typing.';
+ render();inp.focus();
+}
+function finish(){
+ done=true;clearInterval(timer);
+ var s=(performance.now()-start)/1000;
+ tm.textContent=fmt(s);
+ $('rt').textContent=fmt(s);
+ $('rw').textContent=Math.round((T.length/5)/(s/60));
+ $('ra').textContent=Math.max(0,Math.round(100*(typed-mistakes)/typed))+'%';
+ $('rm').textContent=mistakes;
+ inp.disabled=true;res.hidden=false;hint.textContent='';render();
+ res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+inp.addEventListener('input',function(){
+ var v=inp.value;
+ if(!start){start=performance.now();timer=setInterval(function(){tm.textContent=fmt((performance.now()-start)/1000)},100);hint.textContent='Keep going. Backspace fixes mistakes.'}
+ if(v.length>prev){for(var i=prev;i<v.length;i++){typed++;if(v[i]!==T[i])mistakes++}}
+ prev=v.length;render();
+ if(v.length>=T.length)finish();
+});
+inp.addEventListener('paste',function(e){e.preventDefault()});
+['click','select','keyup'].forEach(function(ev){inp.addEventListener(ev,function(){var l=inp.value.length;inp.setSelectionRange(l,l)})});
+$('box').addEventListener('click',function(){inp.focus()});
+$('again').addEventListener('click',function(){reset(false)});
+$('fresh').addEventListener('click',function(){reset(true)});
+$('n').addEventListener('change',function(){reset(true)});
+reset(true);
+})();
+</script>
+</body>
+</html>
